@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- RESET & VARIABLE STYLES --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --accent-color: #0d9488; /* Hijau Tosca / Teal */
+            --accent-light: #ccfbf1;
+            --border-color: #e5e7eb;
+            --card-bg: #f9fafb;
+            --font-family: 'Inter', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- LAYOUT & CONTAINERS --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            letter-spacing: -0.02em;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            gap: 40px;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+        }
+
+        @media (min-width: 768px) {
+            .avatar {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-badge {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: var(--accent-light);
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .project-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-wrapper {
+            max-width: 600px;
+        }
+
+        .contact-wrapper p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 1.1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 576px) {
+            .contact-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-item:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* --- ANIMATION EFFECTS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text reveal">
+                    <h1 id="hero-name">Memuat Nama...</h1>
+                    <p id="hero-status">Memuat Status...</p>
+                    <a href="#contact" class="btn">
+                        <span>Hubungi Saya</span>
+                        <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                    </a>
+                </div>
+                <div class="avatar-wrapper reveal">
+                    <img id="hero-avatar" src="" alt="Avatar Placeholder" class="avatar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title reveal">Tentang Saya</h2>
+            <div id="about-content" class="about-text reveal">
+                </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">Keahlian</h2>
+            <div id="skills-grid" class="skills-grid reveal">
+                </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Proyek</h2>
+            <div id="projects-grid" class="projects-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title reveal text-center">Mari Terhubung</h2>
+            <div class="contact-wrapper reveal">
+                <p>Saya selalu terbuka untuk diskusi mengenai kolaborasi proyek, kesempatan magang, atau sekadar bertukar pikiran teknologi baru.</p>
+                <div id="contact-links" class="contact-links">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p id="footer-text">&copy; 2026. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // ==========================================
+        // DATA PORTFOLIO (Silakan ganti bagian ini)
+        // ==========================================
+        const portfolioData = {
+            profile: {
+                name: "Aurelia Salsabila", 
+                status: "Mahasiswa Fakultas Sains dan Teknologi Unipdu",
+                // Menggunakan placeholder avatar netral & modern
+                avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+                about: "Halo! Saya adalah mahasiswa baru di Universitas Pesantren Tinggi Darul 'Ulum (Unipdu) Jombang dengan ketertarikan mendalam pada pengembangan web dan desain antarmuka pengguna. Berkomitmen untuk terus belajar, mengeksplorasi teknologi modern, serta bercita-cita membangun solusi digital yang memberikan dampak positif bagi komunitas sekitar."
+            },
+            skills: [
+                "HTML5", "CSS3", "JavaScript", "Firebase", "Git & GitHub", "Tailwind CSS", "Responsive Design"
+            ],
+            projects: [
+                {
+                    title: "Website Portofolio Pribadi",
+                    description: "Website satu halaman berbasis HTML, CSS, dan JavaScript vanilla yang responsif, bersih, dan berkinerja tinggi guna merepresentasikan identitas diri di dunia maya.",
+                    demoLink: "https://aurel-unipdu.vercel.app",
+                    githubLink: "https://github.com"
+                },
+                {
+                    title: "Aplikasi Catatan Berbasis Web",
+                    description: "Sistem manajemen catatan harian sederhana yang mendukung integrasi basis data waktu nyata (Realtime Database) menggunakan Firebase Web SDK.",
+                    demoLink: "#",
+                    githubLink: "https://github.com"
+                },
+                {
+                    title: "Kalkulator Interaktif",
+                    description: "Proyek pemula untuk melatih logika manipulasi DOM menggunakan JavaScript murni lengkap dengan fitur riwayat perhitungan matematika.",
+                    demoLink: "#",
+                    githubLink: "https://github.com"
+                }
+            ],
+            contact: {
+                email: "aurelia@example.com",
+                github: "https://github.com",
+                linkedin: "https://linkedin.com",
+                instagram: "https://instagram.com"
+            }
+        };
+
+        // ==========================================
+        // FIREBASE CONFIGURATION (Catatan)
+        // ==========================================
+        // Konfigurasi Firebase Anda disimpan di sini jika kelak dibutuhkan
+        const firebaseConfig = {
+            apiKey: "AIzaSyADThTQljXI2YNHHrKYUA486dAOCdTyY0o",
+            authDomain: "aurel-unipdu.firebaseapp.com",
+            projectId: "aurel-unipdu",
+            storageBucket: "aurel-unipdu.firebasestorage.app",
+            messagingSenderId: "65068117844",
+            appId: "1:65068117844:web:4d0ba2eb58c185dcf9a2c1",
+            measurementId: "G-Q3QPTMZN8F"
+        };
+
+
+        // ==========================================
+        // DOM RENDERING LOGIC (Jangan diubah jika tidak perlu)
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Render Profile / Hero
+            document.getElementById("hero-name").innerText = portfolioData.profile.name;
+            document.getElementById("hero-status").innerText = portfolioData.profile.status;
+            document.getElementById("hero-avatar").src = portfolioData.profile.avatarUrl;
+            document.getElementById("about-content").innerText = portfolioData.profile.about;
+            
+            // 2. Render Skills
+            const skillsGrid = document.getElementById("skills-grid");
+            portfolioData.skills.forEach(skill => {
+                const badge = document.createElement("span");
+                badge.className = "skill-badge";
+                badge.innerText = skill;
+                skillsGrid.appendChild(badge);
+            });
+
+            // 3. Render Projects
+            const projectsGrid = document.getElementById("projects-grid");
+            portfolioData.projects.forEach(project => {
+                const card = document.createElement("div");
+                card.className = "project-card reveal";
+                
+                card.innerHTML = `
+                    <div>
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-desc">${project.description}</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="${project.demoLink}" target="_blank" class="project-link">
+                            <i data-lucide="external-link" style="width: 16px; height: 16px;"></i> Demo
+                        </a>
+                        <a href="${project.githubLink}" target="_blank" class="project-link">
+                            <i data-lucide="github" style="width: 16px; height: 16px;"></i> GitHub
+                        </a>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+
+            // 4. Render Contacts
+            const contactLinks = document.getElementById("contact-links");
+            const contactData = portfolioData.contact;
+
+            const createContactItem = (iconName, text, url) => {
+                const a = document.createElement("a");
+                a.href = url;
+                a.target = "_blank";
+                a.className = "contact-item";
+                a.innerHTML = `<i data-lucide="${iconName}" style="width: 20px; height: 20px;"></i> <span>${text}</span>`;
+                return a;
+            };
+
+            if(contactData.email) contactLinks.appendChild(createContactItem("mail", "Email", `mailto:${contactData.email}`));
+            if(contactData.github) contactLinks.appendChild(createContactItem("github", "GitHub", contactData.github));
+            if(contactData.linkedin) contactLinks.appendChild(createContactItem("linkedin", "LinkedIn", contactData.linkedin));
+            if(contactData.instagram) contactLinks.appendChild(createContactItem("instagram", "Instagram", contactData.instagram));
+
+            // 5. Render Footer
+            document.getElementById("footer-text").innerHTML = `&copy; ${new Date().getFullYear()} ${portfolioData.profile.name}. Dibuat dengan antusiasme mahasiswa baru.`;
+
+            // Inisialisasi ikon Lucide setelah elemen dimasukkan ke DOM
+            lucide.createIcons();
+
+            // ==========================================
+            // SCROLL ANIMATION (Intersection Observer)
+            // ==========================================
+            const revealElements = document.querySelectorAll(".reveal");
+            
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        // Hentikan observasi setelah elemen muncul agar performa optimal
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1, // memicu animasi saat 10% elemen masuk ke layar
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(element => {
+                revealOnScroll.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
